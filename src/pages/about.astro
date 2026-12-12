@@ -1,0 +1,34 @@
+---
+import Layout from "../Layout.astro";
+import { about } from "../content";
+import { Piano, Camera, BookOpen, Gamepad2 } from "@lucide/astro";
+---
+
+<Layout title="About">
+  <article>
+    {about.map((p, i) =>
+      i === 0 ? (
+        <h1>{p}</h1>
+      ) : [3, 7, 10].includes(i) ? (
+        <>
+          <h2>{p}</h2>
+          {i === 10 && (
+            <div class="tags" aria-hidden="true">
+              <Piano />
+              <Camera />
+              <BookOpen />
+              <Gamepad2 />
+            </div>
+          )}
+        </>
+      ) : (
+        <p>{p}</p>
+      ),
+    )}
+    <div
+      role="img"
+      class="signature"
+      aria-label="Nicole McCormack’s signature"
+    ></div>
+  </article>
+</Layout>

@@ -1,0 +1,134 @@
+---
+const tasks = [
+  ["Review chapters", "Exam", 1, 3, 0],
+  ["Practice problems", "Exam", 2, 3, 0.5],
+  ["Database design", "Database", 2, 5, 0.5],
+  ["Write queries", "Database", 3, 3, 0],
+  ["Implement search", "Algorithms", 4, 4, 1],
+  ["Implement sorting", "Algorithms", 5, 2, 0],
+];
+---
+
+<section class="box" id="preview">
+  <h2>Assignment Tracker preview</h2>
+  <p>
+    Simplified recreation with fictional tasks. Progress weights estimated hours
+    by status. In progress counts for half.
+  </p>
+  <div class="actions">
+    {[
+      "Dashboard",
+      "All tasks",
+      "Workload",
+      "Exam",
+      "Database",
+      "Algorithms",
+    ].map((v, i) => (
+      <button class="btn small" data-tab={v} aria-pressed={i === 0}>
+        {v}
+      </button>
+    ))}
+  </div>
+  <output></output>
+  <div id="work"></div>
+  <div id="tasks">
+    <button id="sort">Sort by deadline ↑</button>
+    {tasks.map(([task, project, day, hours, value]) => (
+      <label class="row" data-group={project} data-day={day} data-hours={hours}>
+        <span>
+          {task}
+          <br />
+          <time>
+            {project} · Day {day} · {hours}h
+          </time>
+        </span>
+        <select aria-label={String(task) + " status"}>
+          {["Not started", "In progress", "Completed"].map((v, i) => (
+            <option value={i / 2} selected={i / 2 === value}>
+              {v}
+            </option>
+          ))}
+        </select>
+      </label>
+    ))}
+  </div>
+  <p>Reusable template planned</p>
+</section>
+<style>
+  #preview h2 {
+    margin-top: 0;
+  }
+  label {
+    border-top: 1px solid var(--line);
+    padding: 0.6rem 0;
+  }
+  output {
+    color: var(--sage);
+    font-weight: bold;
+  }
+  #preview p:last-child {
+    margin: 1rem 0 0;
+  }
+</style>
+<script>
+  import { progress } from "./logic";
+  const rows = [...document.querySelectorAll<HTMLElement>("[data-group]")];
+  const tabs = document.querySelectorAll<HTMLButtonElement>("[data-tab]");
+  let tab = "Dashboard",
+    asc = true;
+  function update() {
+    const tasks = rows.map((el) => ({
+      hours: Number(el.dataset.hours),
+      weight: Number(el.querySelector("select")!.value),
+      day: Number(el.dataset.day),
+      group: el.dataset.group,
+    }));
+    const project = !["Dashboard", "All tasks", "Workload"].includes(tab);
+    const summary = progress(tasks.filter((t) => !project || t.group === tab));
+    document.querySelector("#preview output")!.textContent =
+      summary.total +
+      "h estimated · " +
+      summary.remaining +
+      "h remaining · " +
+      summary.percent +
+      "% complete";
+    document.querySelector<HTMLElement>("#tasks")!.hidden = tab === "Workload";
+    document.querySelector("#work")!.textContent =
+      tab === "Workload"
+        ? [1, 2, 3, 4, 5]
+            .map(
+              (day) =>
+                "Day " +
+                day +
+                " — " +
+                progress(tasks.filter((t) => t.day === day)).remaining +
+                "h remaining",
+            )
+            .join(" / ")
+        : tab === "Dashboard"
+          ? "3 projects · 6 tasks"
+          : "";
+    rows.forEach((el) => (el.hidden = project && el.dataset.group !== tab));
+  }
+  tabs.forEach(
+    (b) =>
+      (b.onclick = () => {
+        tab = b.dataset.tab!;
+        tabs.forEach((t) => t.setAttribute("aria-pressed", String(t === b)));
+        update();
+      }),
+  );
+  document.querySelector("#tasks")!.addEventListener("change", update);
+  document.querySelector<HTMLButtonElement>("#sort")!.onclick = (e) => {
+    asc = !asc;
+    (e.currentTarget as HTMLElement).textContent =
+      "Sort by deadline " + (asc ? "↑" : "↓");
+    rows
+      .sort(
+        (a, b) =>
+          (Number(a.dataset.day) - Number(b.dataset.day)) * (asc ? 1 : -1),
+      )
+      .forEach((el) => document.querySelector("#tasks")!.append(el));
+  };
+  update();
+</script>

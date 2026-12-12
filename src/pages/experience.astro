@@ -1,0 +1,116 @@
+---
+import Layout from "../Layout.astro";
+import {
+  home as h,
+  intro,
+  jobs,
+  previous as prev,
+  early,
+  roles,
+  education,
+  courses,
+  awards,
+} from "../content";
+---
+
+<Layout title="Experience">
+  <article>
+    <h1>{intro[0]}</h1>
+    <p>{intro[1]}</p>
+    <div class="box">
+      <h2 style="margin-top:0">Technical background</h2>
+      <p>
+        Backend · jBASE BASIC, PHP, Java
+        <br />
+        Integration · HTTP, REST, JSON, cURL
+        <br />
+        Data · JQL, SQL, Excel
+      </p>
+      <a href="/skills/">Explore skills →</a>
+    </div>
+    <h2 id="sunrise">
+      {h[8]} · {h[9]}
+    </h2>
+    <small>Melville, NY · {h[10]}</small>
+    <p>{intro[3]}</p>
+    <button id="expand" class="btn small">
+      Expand all
+    </button>
+    <div id="work">
+      {jobs.map((j) => (
+        <details>
+          <summary>{j.title}</summary>
+          <ul>
+            {j.items.map((t) => (
+              <li>{t}</li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </div>
+    <h2>Previous experience</h2>
+    <details class="box">
+      <summary>{prev[0]} · Quest Diagnostics</summary>
+      <time>Secaucus, NJ · June–August 2025</time>
+      <p>{prev[1]}</p>
+      <ul>
+        {prev.slice(2, 5).map((t) => (
+          <li>{t}</li>
+        ))}
+      </ul>
+    </details>
+    <details class="box">
+      <summary>{prev[5]} · NYIT Learning Center</summary>
+      <time>Old Westbury, NY · September 2025–May 2026</time>
+      <p>{prev[6]}</p>
+    </details>
+    <h2>Earlier roles</h2>
+    <p>{early[0]}</p>
+    <details>
+      <summary>View full experience</summary>
+      <ul>
+        {roles.map((t) => (
+          <li>{t}</li>
+        ))}
+      </ul>
+    </details>
+    <h2>Education</h2>
+    <p>{education[0]}</p>
+    <p>{courses[0]}</p>
+    <p>{education[1]}</p>
+    <h2 id="learning">Additional learning</h2>
+    <ul>
+      {courses.slice(1).map((t) => (
+        <li>{t}</li>
+      ))}
+    </ul>
+    <h2>Leadership &amp; recognition</h2>
+    <div class="grid">
+      {awards.map((t) => (
+        <div class="box">{t}</div>
+      ))}
+    </div>
+    <div class="actions">
+      <a class="btn" href="/resume/">
+        Résumé
+      </a>
+      <a href="/projects/">Projects →</a>
+    </div>
+  </article>
+</Layout>
+<script>
+  const all = document.querySelector<HTMLButtonElement>("#expand")!;
+  const items = [
+    ...document.querySelectorAll<HTMLDetailsElement>("#work details"),
+  ];
+  const expanded = () => items.every((el) => el.open);
+  items.forEach(
+    (el) =>
+      (el.ontoggle = () =>
+        (all.textContent = expanded() ? "Collapse all" : "Expand all")),
+  );
+  all.onclick = () => {
+    const open = !expanded();
+    items.forEach((el) => (el.open = open));
+  };
+</script>

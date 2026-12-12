@@ -1,0 +1,11 @@
+# After review
+- [ ] Secure editor with authenticated drafts, publication and revisions. No client secrets.
+- [ ] Audit Assignment Tracker named functions and summaries. Sanitized Sheets template, Excel compatibility, editing and formula explorer.
+- [ ] MCU Java canonical identities, alias normalization, deduplication, CSV parsing and regression tests. Remove personal state, preserve credits/history, README, collaborator and visibility approval before sharing. Browser edition.
+- [ ] Review CarRentalService, GiftRegistry, PLCWebsite, APCodex and other repositories individually. Preserve permissions.
+- [ ] Verify project history and illustrations, Grade Calculator, Time Budget, Workout Tracker, planners, bracket pool, budget templates and hackathon.
+- [ ] Approved tailored PDFs, graduate study, credentials, leadership dates and profile verification.
+- [ ] Photography, notes, article history and GitHub activity.
+- [ ] Synthetic API reliability lab with reconciliation, bounded retries, auth, rate limits and fault tests.
+- [ ] Movable/resizable desktop windows, wallpaper, extra cursors/themes, puzzles, commute calculator, mock APIs, local CSV transform, spreadsheet formulas and Easter eggs.
+- [ ] Track upstream css-what fix in Astro SVG build dependencies and repeat npm audit.

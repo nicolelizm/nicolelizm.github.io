@@ -1,0 +1,48 @@
+---
+import Layout from "../Layout.astro";
+import { home, projects } from "../content";
+export function getStaticPaths() {
+  return Object.entries({
+    archive: ["Archive", "Where it all started."],
+    contact: ["Contact", "Want to get in touch? You can find me on GitHub."],
+    notebook: [
+      "Notebook",
+      "Notes on things I'm learning, building, and figuring out along the way.",
+    ],
+    changelog: [
+      "Changelog",
+      "A new version of my personal website, with a project gallery, experience and skills pages, and a little playground.",
+    ],
+  }).map(([page, [title, text]]) => ({
+    params: { page },
+    props: { title, text },
+  }));
+}
+const { title, text } = Astro.props;
+---
+
+<Layout title={title}>
+  <article>
+    <h1>{title}</h1>
+    <p>{text}</p>
+    {title === "Contact" && <a href={home[6]}>GitHub · @nicolelizm ↗</a>}
+    {title === "Archive" && (
+      <>
+        <p>{projects[10].summary}</p>
+        <a href="/archive/original/">My First Website →</a>
+      </>
+    )}
+    {title === "Notebook" && (
+      <>
+        <h2>Development notes</h2>
+        {projects
+          .filter((p) => p.body.length > 1)
+          .map((p) => (
+            <p>
+              <a href={"/projects/" + p.slug + "/#notes"}>{p.title} →</a>
+            </p>
+          ))}
+      </>
+    )}
+  </article>
+</Layout>

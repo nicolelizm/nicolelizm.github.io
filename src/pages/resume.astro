@@ -1,0 +1,105 @@
+---
+import Layout from "../Layout.astro";
+import { home as h, jobs, education, projects, previous } from "../content";
+const views: [string, string, number[], number[]][] = [
+  [
+    "All",
+    "REST APIs, PHP, jBASE BASIC, JQL, Excel · Academic Java and SQL",
+    [0, 7, 9, 13, 1],
+    [0, 2, 5],
+  ],
+  [
+    "Backend",
+    "jBASE BASIC, PHP, JQL, batching · Academic Java and TypeScript",
+    [1, 6, 8, 12],
+    [3, 2],
+  ],
+  [
+    "Integration",
+    "REST, HTTP, JSON, authentication, cURL",
+    [0, 1, 2, 5],
+    [1, 4],
+  ],
+  [
+    "Data",
+    "JQL, Excel, CSV, data transformation · Academic SQL and MySQL",
+    [11, 12, 9, 14],
+    [5, 0],
+  ],
+  [
+    "AI",
+    "Conversational platform integration · Academic AI and personal learning with Python and PyTorch",
+    [1, 2],
+    [7, 9],
+  ],
+];
+const bullets = jobs.flatMap((j) => j.items);
+---
+
+<Layout title="Résumé">
+  <article>
+    <div class="screen">
+      <h1>Résumé</h1>
+      <p>Which of my skills are you most interested in?</p>
+      <div class="actions">
+        {views.map(([label], i) => (
+          <button class="btn small" data-view aria-pressed={i === 0}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <button id="print">Print / save as PDF</button>
+    </div>
+    <h2>{h[1]}</h2>
+    <a href={h[6]}>github.com/nicolelizm</a>
+    <div aria-live="polite">
+      {views.map(([, skills, ids, links], i) => (
+        <div data-version hidden={i !== 0}>
+          <h2>Skills</h2>
+          <p>{skills}</p>
+          <h2>
+            {h[8]} · {h[9]}
+          </h2>
+          Melville, NY · {h[10]}
+          <ul>
+            {ids.map((id) => (
+              <li>{bullets[id]}</li>
+            ))}
+          </ul>
+          <h2>Selected projects</h2>
+          {links.map((id) => (
+            <p>
+              <a href={"/projects/" + projects[id].slug + "/"}>
+                {projects[id].title}
+              </a>{" "}
+              — {projects[id].summary}
+            </p>
+          ))}
+        </div>
+      ))}
+    </div>
+    <h2>Previous experience</h2>
+    <p>{previous[5]} · NYIT Learning Center · September 2025–May 2026</p>
+    <p>{previous[0]} · Quest Diagnostics · June–August 2025</p>
+    <h2>Education</h2>
+    {education.map((t) => (
+      <p>{t}</p>
+    ))}
+  </article>
+</Layout>
+<script>
+  document.querySelector<HTMLButtonElement>("#print")!.onclick = () =>
+    window.print();
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-view]");
+  buttons.forEach(
+    (button, i) =>
+      (button.onclick = () => {
+        buttons.forEach((b) =>
+          b.setAttribute("aria-pressed", String(b === button)),
+        );
+        document
+          .querySelectorAll<HTMLElement>("[data-version]")
+          .forEach((v, j) => (v.hidden = i !== j));
+      }),
+  );
+</script>

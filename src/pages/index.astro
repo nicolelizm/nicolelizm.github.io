@@ -1,0 +1,101 @@
+---
+import Layout from "../Layout.astro";
+import Cards from "../Cards.astro";
+import { home as h } from "../content";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BriefcaseBusiness,
+  FileText,
+  Terminal,
+  Archive,
+  Palette,
+} from "@lucide/astro";
+---
+
+<Layout title={h[1]}>
+  <section class="hero">
+    <div>
+      <small>
+        <span aria-hidden="true">&gt;_ </span>
+        {h[0]}
+      </small>
+      <h1>{h[1]}</h1>
+      <p>{h[2]}</p>
+      <p>{h[3]}</p>
+      <div class="actions">
+        <a class="btn primary" href="/projects/">
+          {h[4]}
+          <ArrowRight size={18} />
+        </a>
+        <a class="btn" href="/resume/">
+          <FileText size={17} />
+          {h[5]}
+        </a>
+      </div>
+      <div class="social">
+        <a href={h[6]}>
+          GitHub <ArrowUpRight size={15} />
+        </a>
+        <a href="/contact/">
+          Contact <ArrowUpRight size={15} />
+        </a>
+      </div>
+    </div>
+    <img src="/lake.png" width="280" height="200" alt="" />
+  </section>
+  <section class="box role">
+    <div class="row">
+      <small>
+        <BriefcaseBusiness size={18} /> Current role
+      </small>
+      <time>{h[10]}</time>
+    </div>
+    <h2>
+      {h[8]} <span>at</span> {h[9]}
+    </h2>
+    <p>{h[11]}</p>
+    <div class="row">
+      <div class="tags">
+        {["REST APIs", "PHP", "jBASE BASIC", "Data processing"].map((t) => (
+          <span>{t}</span>
+        ))}
+      </div>
+      <a href="/experience/">
+        Full experience <ArrowRight size={17} />
+      </a>
+    </div>
+  </section>
+  <section>
+    <div class="row">
+      <h2>Selected projects</h2>
+      <a href="/projects/">
+        All projects <ArrowRight size={17} />
+      </a>
+    </div>
+    <Cards limit={4} />
+  </section>
+  <section class="grid lower">
+    <div>
+      <h2>A little about me</h2>
+      <p>{h[12]}</p>
+      <p>{h[13]}</p>
+      <a href="/about/">More about me →</a>
+    </div>
+    <div>
+      <h2>{h[14]}</h2>
+      <p>{h[15]}</p>
+      <a href="/playground/">
+        <Terminal /> Playground
+      </a>
+      <button data-settings>
+        <Palette />
+        {h[16]} · {h[17]}
+      </button>
+      <a href="/archive/">
+        <Archive />
+        {h[18]} · {h[19]}
+      </a>
+    </div>
+  </section>
+</Layout>

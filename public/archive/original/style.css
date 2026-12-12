@@ -52,3 +52,5 @@ img {
   0% {opacity: 0;}
   100% {opacity: 1;}
 }
+@media(max-width:700px){img{float:none;max-width:92%}h1{font-size:10vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none}}

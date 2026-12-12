@@ -1,0 +1,26 @@
+---
+import Layout from "../../Layout.astro";
+import Cards from "../../Cards.astro";
+import Filters from "../../Filters.astro";
+---
+
+<Layout title="Projects">
+  <h1>Things I've made.</h1>
+  <p>
+    A collection of software, spreadsheets, tools, and experiments. Some were
+    built for work, some for school, and some simply because I wanted them to
+    exist.
+  </p>
+  <Filters
+    options={[
+      "All",
+      "Featured",
+      "Professional",
+      "Software",
+      "Spreadsheets",
+      "Web",
+      "Experiments",
+    ]}
+  />
+  <Cards filters />
+</Layout>

@@ -1,0 +1,57 @@
+---
+import { projects } from "./content";
+import {
+  Table2,
+  Network,
+  Dumbbell,
+  Clapperboard,
+  Users,
+  Car,
+  Gift,
+  Apple,
+  ListChecks,
+  Scan,
+  Globe,
+  ArrowUpRight,
+} from "@lucide/astro";
+const icons = [
+  Table2,
+  Network,
+  Dumbbell,
+  Clapperboard,
+  Users,
+  Car,
+  Gift,
+  Apple,
+  ListChecks,
+  Scan,
+  Globe,
+];
+const { limit, filters } = Astro.props;
+---
+
+<div class="grid cards">
+  {projects.slice(0, limit).map((p, i) => {
+    const Icon = icons[i];
+    return (
+      <a
+        class="box card"
+        data-categories={filters ? p.filters.join(" ") : undefined}
+        href={"/projects/" + p.slug + "/"}
+      >
+        <div class="row">
+          <Icon size={30} />
+          <ArrowUpRight size={20} />
+        </div>
+        <small>{p.status}</small>
+        <h3>{p.title}</h3>
+        <p>{p.summary}</p>
+        <div class="tags">
+          {p.tags.map((tag) => (
+            <span>{tag}</span>
+          ))}
+        </div>
+      </a>
+    );
+  })}
+</div>

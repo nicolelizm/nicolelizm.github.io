@@ -1,0 +1,107 @@
+---
+import Layout from "../Layout.astro";
+import Filters from "../Filters.astro";
+import { projects } from "../content";
+const rows: [string, string, string, (number | string)[]][] = [
+  [
+    "Professional",
+    "Backend Data",
+    "jBASE BASIC, JQL, PHP, data processing and batching",
+    ["Sunrise"],
+  ],
+  [
+    "Professional",
+    "Integration Backend",
+    "HTTP/REST, JSON, cURL, application authentication",
+    ["Sunrise"],
+  ],
+  ["Professional", "Data", "Excel, CSV and PDF reporting", ["Sunrise"]],
+  [
+    "Academic",
+    "General Backend",
+    "Java, object-oriented programming, data structures, Swing, file I/O",
+    [3, 6, 5],
+  ],
+  [
+    "Academic",
+    "Data Backend",
+    "SQL, MySQL, relational schemas and queries",
+    [5],
+  ],
+  [
+    "Academic",
+    "General Integration Backend",
+    "TypeScript, React Native, Expo, Expo Router, Supabase Auth, GitHub branches and pull requests",
+    [2, 4],
+  ],
+  [
+    "Personal projects",
+    "Data",
+    "Google Sheets, structured tables, conditional formatting, cross-sheet aggregation, SUMIFS, SUMPRODUCT, LET, FILTER, MATCH, INDEX, named functions",
+    [0],
+  ],
+  [
+    "Personal projects",
+    "Integration AI Backend Data",
+    "Python, OAuth, Docker, PostgreSQL and cloud deployment exploration with AI assistance",
+    [7],
+  ],
+  ["Personal projects", "General", "HTML and CSS", [10]],
+  [
+    "Learning",
+    "AI Data",
+    "Academic and personal study with Python, pandas, NumPy, PyTorch, TensorFlow, torchvision and Matplotlib",
+    [9, "Coursework"],
+  ],
+  [
+    "Learning",
+    "General",
+    "Linux, Bash and Red Hat system administration coursework",
+    ["Coursework"],
+  ],
+  [
+    "Communication",
+    "General Integration",
+    "Technical documentation, explaining technical decisions, QA and vendor collaboration, tutoring and leadership",
+    ["Experience"],
+  ],
+];
+---
+
+<Layout title="Skills">
+  <h1>Skills</h1>
+  <p>Technologies I've worked with, and where I've used them.</p>
+  <Filters
+    options={["All", "Backend", "Integration", "Data", "AI", "General"]}
+  />
+  <div class="grid">
+    {rows.map(([label, categories, text, links]) => (
+      <div class="box" data-categories={categories}>
+        <small>{label}</small>
+        <p>{text}</p>
+        {links.map((i) =>
+          typeof i === "number" ? (
+            <div>
+              <a href={"/projects/" + projects[i].slug + "/"}>
+                {projects[i].title}
+              </a>
+            </div>
+          ) : (
+            <a
+              href={
+                "/experience/" +
+                (i === "Sunrise"
+                  ? "#sunrise"
+                  : i === "Coursework"
+                    ? "#learning"
+                    : "")
+              }
+            >
+              {i}
+            </a>
+          ),
+        )}
+      </div>
+    ))}
+  </div>
+</Layout>

@@ -1,0 +1,34 @@
+---
+const { options } = Astro.props;
+---
+
+<div class="actions filters" role="group" aria-label="Filter by category">
+  {options.map((name: string, i: number) => (
+    <button class="btn small" aria-pressed={i === 0} data-filter={name}>
+      {name}
+    </button>
+  ))}
+</div>
+<output class="screen"></output>
+<script>
+  import { matches } from "./logic";
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+  buttons.forEach(
+    (b) =>
+      (b.onclick = () => {
+        const name = b.dataset.filter!;
+        buttons.forEach((el) =>
+          el.setAttribute("aria-pressed", String(el === b)),
+        );
+        let count = 0;
+        document
+          .querySelectorAll<HTMLElement>("[data-categories]")
+          .forEach((el) => {
+            el.hidden = !matches(el.dataset.categories!, name);
+            if (!el.hidden) count++;
+          });
+        document.querySelector("output")!.textContent =
+          name + " · " + count + " results";
+      }),
+  );
+</script>

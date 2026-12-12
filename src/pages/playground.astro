@@ -1,0 +1,186 @@
+---
+import Layout from "../Layout.astro";
+import { Terminal, Palette, Archive, Table2, X } from "@lucide/astro";
+---
+
+<Layout title="Playground">
+  <h1>Nicole's playground</h1>
+  <p>
+    A little corner of the internet for experiments, tools, and things that are
+    just for fun.
+  </p>
+  <div class="box desktop">
+    <div class="apps">
+      <button id="launch" aria-controls="shell" aria-expanded="false">
+        <Terminal />
+        Terminal
+      </button>
+      <a href="/projects/assignment-tracker/#preview">
+        <Table2 />
+        Assignment Tracker
+      </a>
+      <button data-settings>
+        <Palette />
+        Appearance
+      </button>
+      <a href="/archive/">
+        <Archive />
+        Archive
+      </a>
+    </div>
+    <section id="shell" hidden>
+      <div class="row">
+        <strong>Terminal</strong>
+        <button id="close">
+          <X size={16} />
+          Close
+        </button>
+      </div>
+      <div id="log" role="log" tabindex="0" aria-label="Command history"></div>
+      <form id="console">
+        <label for="cmd">nem ~ $</label>
+        <input
+          id="cmd"
+          autocomplete="off"
+          maxlength="150"
+          aria-label="Terminal command"
+          placeholder="Try help"
+        />
+        <button>Run</button>
+      </form>
+    </section>
+    <div class="row bar">
+      <a href="/">← Back to portfolio</a>
+      <a href="/projects/">Projects</a>
+    </div>
+  </div>
+</Layout>
+<style>
+  .desktop {
+    margin-top: 2rem;
+    padding-bottom: 0;
+    background: var(--panel) url(/lake.png) right center/auto 85% no-repeat;
+    image-rendering: pixelated;
+  }
+  .apps {
+    display: grid;
+    width: fit-content;
+    gap: 0.6rem;
+  }
+  .apps > * {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    background: var(--bg);
+    padding: 0.65rem;
+    border-radius: 0.4rem;
+    text-decoration: none;
+  }
+  .bar {
+    margin: 2rem -1rem 0;
+    padding: 1rem;
+    background: var(--panel);
+  }
+  #shell {
+    margin: 1rem auto;
+    font-family: var(--mono);
+    max-width: 45rem;
+    padding: 1rem;
+    background: var(--bg);
+    border: 1px solid var(--sage);
+  }
+  #log {
+    white-space: pre-wrap;
+    max-height: 15rem;
+    overflow: auto;
+    color: var(--muted);
+    margin: 1rem 0;
+  }
+  form {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--sage);
+  }
+  input {
+    min-width: 0;
+    flex: 1;
+    color: var(--ink);
+  }
+  @media (max-width: 700px) {
+    .desktop {
+      background: var(--panel);
+      padding: 0.6rem;
+    }
+    .bar {
+      margin: 1rem 0;
+    }
+    .apps {
+      width: 100%;
+    }
+  }
+  :global([data-plain="true"]) .desktop {
+    background: var(--panel);
+  }
+</style>
+<script>
+  import { commands, navigate } from "../logic";
+  const input = document.querySelector<HTMLInputElement>("#cmd")!;
+  const launch = document.querySelector<HTMLButtonElement>("#launch")!;
+  const log = document.querySelector<HTMLElement>("#log")!;
+  const shell = document.querySelector<HTMLElement>("#shell")!;
+  const history: string[] = [];
+  let index = 0;
+  function toggle() {
+    shell.hidden = !shell.hidden;
+    launch.setAttribute("aria-expanded", String(!shell.hidden));
+    if (shell.hidden) launch.focus();
+    else input.focus();
+  }
+  launch.onclick = toggle;
+  document.querySelector<HTMLButtonElement>("#close")!.onclick = toggle;
+  shell.onkeydown = (e) => {
+    if (e.key === "Escape") toggle();
+    if (["ArrowUp", "ArrowDown"].includes(e.key) && e.target === input) {
+      e.preventDefault();
+      index = Math.max(
+        0,
+        Math.min(history.length, index + (e.key === "ArrowUp" ? -1 : 1)),
+      );
+      input.value = history[index] || "";
+    }
+  };
+  document.querySelector<HTMLFormElement>("#console")!.onsubmit = (e) => {
+    e.preventDefault();
+    const cmd = input.value.trim().toLowerCase();
+    history.push(cmd);
+    index = history.length;
+    input.value = "";
+    const route = navigate(cmd);
+    if (route) {
+      location.assign(route);
+      return;
+    }
+    if (cmd === "clear") {
+      log.textContent = "";
+      return;
+    }
+    if (cmd === "theme") {
+      document.querySelector<HTMLDialogElement>("#appearance")!.showModal();
+      return;
+    }
+    const line = document.createElement("div");
+    line.textContent =
+      "$ " +
+      cmd +
+      "\n" +
+      (!cmd
+        ? "Well, that did nothing."
+        : Object.hasOwn(commands, cmd)
+          ? commands[cmd as keyof typeof commands]
+          : "Command not found. Try help.");
+    log.append(line);
+    if (log.childElementCount > 60) log.firstElementChild?.remove();
+    log.scrollTop = log.scrollHeight;
+  };
+</script>

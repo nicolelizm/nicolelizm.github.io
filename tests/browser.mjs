@@ -166,12 +166,17 @@ try {
   await click("[data-tab=Database]");
   assert.match(await summary(), /8h estimated/);
   await goto("/resume/");
-  await page.getByText("AI", { exact: true }).click();
-  await page.emulateMedia({ media: "print" });
-  assert.equal(await page.locator("[data-version]:visible").count(), 1);
-  assert.match(await page.locator("body").innerText(), /PyTorch/);
-  await page.pdf({ path: output + "/print.pdf", format: "Letter" });
-  await page.emulateMedia({ media: "screen" });
+  assert.equal(await page.locator("[data-view]").count(), 4);
+  for (const [label, slug] of [["All", "all"], ["Backend", "backend"], ["Integration", "integration"], ["Data", "data"]]) {
+    await page.getByRole("button", { name: label, exact: true }).click();
+    assert.equal(await page.locator("[data-version]:visible").count(), 1);
+    const link = page.locator("[data-version]:visible a[download]");
+    const href = await link.getAttribute("href");
+    assert.equal(href, "/resumes/nicole-mccormack-resume-" + slug + ".pdf");
+    const response = await context.request.get(href);
+    assert(response.ok());
+    assert.equal((await response.body()).subarray(0, 5).toString(), "%PDF-");
+  }
   await goto("/playground/");
   await click("#launch");
   const command = async (cmd) => {
